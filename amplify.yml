@@ -1,0 +1,18 @@
+# Amplify build for loomlance.com. A repo amplify.yml overrides the build settings saved in the
+# Amplify console. Only dist/ is published, assembled from the allowlist in scripts/site-files.mjs,
+# so the docs, audits, specs, scripts and configs in this repo are never served.
+# (Until 2026-12-10 the console published the repo root, which exposed all of them.)
+# Redirect/rewrite rules still live in the console: see docs/hosting.md.
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - node --version
+        - node scripts/assemble-site.mjs
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths: []

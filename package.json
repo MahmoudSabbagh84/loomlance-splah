@@ -8,7 +8,8 @@
     "watch:css": "tailwindcss -i ./src/input.css -o ./app.css --watch",
     "build": "npm run build:css",
     "build:blog": "node scripts/build-blog.mjs",
-    "test": "node --test scripts/*.test.mjs"
+    "test": "node --test scripts/*.test.mjs",
+    "build:site": "node scripts/assemble-site.mjs"
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.20",
