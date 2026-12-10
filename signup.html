@@ -211,7 +211,9 @@
       </div>
     </main>
 
-    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <!-- Pinned + SRI (never a floating @2 on the page that takes passwords). Bump deliberately:
+         download the new dist/umd/supabase.js, recompute the sha384, update both here. -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
     <script src="auth-loomlance.js"></script>
     <script>
       const Security = {
