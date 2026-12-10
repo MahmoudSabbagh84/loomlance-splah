@@ -195,20 +195,21 @@
                 div.textContent = str;
                 return div.innerHTML;
             },
+            // Only trims. Stripping words here mangled real messages ("TypeScript" → "Type",
+            // "subscription" → "subion") and protected nothing: this page shows input only via
+            // textContent, and the contact-form function HTML-escapes every field and strips
+            // line breaks from header values before emailing.
             sanitizeInput: function(input) {
-                return input
-                    .replace(/[<>]/g, '')
-                    .replace(/javascript:/gi, '')
-                    .replace(/on\w+=/gi, '')
-                    .replace(/script/gi, '')
-                    .trim();
+                return input.trim();
             },
             isValidEmail: function(email) {
                 const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
                 return emailRegex.test(email) && email.length <= 254;
             },
+            // Letters from any script (José, Zoë, محمد, 王芳) plus spaces, hyphens, periods and
+            // straight or curly apostrophes; must start with a letter.
             isValidName: function(name) {
-                const nameRegex = /^[a-zA-Z\s\-'\.]+$/;
+                const nameRegex = /^[\p{L}\p{M}][\p{L}\p{M}\s\-'’.]*$/u;
                 return nameRegex.test(name) && name.length >= 2 && name.length <= 100;
             },
             rateLimitKey: 'contactFormLastSubmit',
@@ -285,7 +286,7 @@
                 }
                 if (value.trim() && field.name === 'name') {
                     if (!SecurityUtils.isValidName(value)) {
-                        errorMessage = 'Name can only contain letters, spaces, hyphens, and apostrophes.';
+                        errorMessage = 'Use letters, spaces, hyphens, periods or apostrophes, starting with a letter.';
                         isValid = false;
                     }
                 }
