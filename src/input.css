@@ -1,5 +1,36 @@
 @import './tokens.css';
 
+/* Archivo (Omnibus-Type, SIL OFL 1.1: /fonts/OFL.txt), self-hosted. One variable family carries
+   every role: normal width for reading and UI, 110% width for display headings. */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 100% 110%;
+  font-display: swap;
+  src: url('/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 100% 110%;
+  font-display: swap;
+  src: url('/fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Arial resized to Archivo's body metrics (measured in Chromium), so text doesn't jump when the
+   web font swaps in. */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 98.3%;
+  ascent-override: 89.4%;
+  descent-override: 21.4%;
+  line-gap-override: 0%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -13,7 +44,7 @@
   }
   body {
     @apply bg-bg text-fg antialiased;
-    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    font-family: theme('fontFamily.sans');
   }
   *:focus-visible {
     @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-bg;
@@ -22,9 +53,10 @@
   h1, h2, h3 {
     text-wrap: balance;
   }
-  /* Display headings get a characterful face; body stays Outfit (one-product cohesion) */
+  /* Display role: the same family, widened. Wide letterforms read as engineered and settled;
+     the width shift (not a second face) is what separates headings from body. */
   h1, h2 {
-    font-family: 'Bricolage Grotesque', 'Outfit', system-ui, -apple-system, sans-serif;
+    font-stretch: 110%;
   }
   /* Respect users who reduce motion: neutralize transitions/animations */
   @media (prefers-reduced-motion: reduce) {
@@ -80,6 +112,6 @@
     @apply opacity-100;
   }
   .plan-badge {
-    @apply absolute -top-2 left-1/2 -translate-x-1/2 rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold text-primary-fg;
+    @apply absolute -top-2 left-1/2 -translate-x-1/2 rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-primary-fg;
   }
 }

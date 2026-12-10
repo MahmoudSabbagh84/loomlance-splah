@@ -15,6 +15,7 @@ const PUBLIC = [
   /^(logo|logo-\d+|logo-trimmed|og-image)\.png$/,
   /^(robots\.txt|sitemap\.xml|llms\.txt)$/,
   /^\.well-known\/security\.txt$/,
+  /^fonts\/[^/]+\.woff2$/, /^fonts\/OFL\.txt$/, // self-hosted web fonts + their licence
 ]
 
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist'])

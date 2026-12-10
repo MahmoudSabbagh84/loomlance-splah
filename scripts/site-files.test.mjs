@@ -13,6 +13,7 @@ test('publishes pages, the blog, styles, the scripts pages load, images and craw
     'index.html', 'pricing.html', '404.html', 'blog/feed.xml', 'blog/some-post.html',
     'app.css', 'auth-loomlance.js', 'logo.png', 'logo-1024.png', 'logo-trimmed.png', 'og-image.png',
     'robots.txt', 'sitemap.xml', 'llms.txt', '.well-known/security.txt', 'assets/screens/invoice.png',
+    'fonts/archivo-latin.woff2', 'fonts/archivo-latin-ext.woff2', 'fonts/OFL.txt',
   ]) assert.ok(isPublic(p), `${p} should be published`)
 })
 
@@ -24,6 +25,7 @@ test('keeps internal files private', () => {
     'tailwind.config.js', 'postcss.config.js', 'src/tokens.css', 'customHttp.yml', 'amplify.yml', '.gitignore',
     'app.pk8.pem', 'loomlance.2026-06-29.private-key.pem', '.impeccable/critique/x.md',
     '.github/workflows/blog.yml', 'node_modules/x/index.js', 'dist/index.html',
+    'fonts/source/archivo.ttf', 'fonts/notes.md',
   ]) assert.ok(!isPublic(p), `${p} must stay private`)
 })
 
@@ -52,6 +54,14 @@ test('the assembled site has every page and every local file the pages reference
       }
       for (const [, rel] of html.matchAll(self)) {
         assert.ok(exists(rel), `${page} links to https://…/${rel}, which is not shipped`)
+      }
+    }
+    // Stylesheets pull fonts (and anything else) by url(): those files must ship too.
+    for (const css of shipped.filter((f) => f.endsWith('.css'))) {
+      const text = fs.readFileSync(path.join(out, css), 'utf8')
+      for (const [, ref] of text.matchAll(/url\(\s*['"]?(?!data:|https?:|\/\/)([^'")?#]+)/g)) {
+        const rel = ref.startsWith('/') ? ref.slice(1) : path.posix.join(path.posix.dirname(css), ref)
+        assert.ok(exists(rel), `${css} uses url(${ref}), which is not shipped`)
       }
     }
   } finally {
