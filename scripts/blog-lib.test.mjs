@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { renderMarkdown, postHref, renderIndexPage, renderPostPage, renderRss, escapeXml } from './blog-lib.mjs'
+import { renderMarkdown, postHref, renderIndexPage, renderPostPage, renderRss, renderSitemap, escapeXml } from './blog-lib.mjs'
 
 const post = {
   slug: 'github-integration', title: 'GitHub Integration Is Here', excerpt: 'Link repos to projects.',
@@ -16,7 +16,7 @@ test('renderMarkdown strips scripts, keeps formatting', () => {
 })
 
 test('postHref: internal vs link-out', () => {
-  assert.equal(postHref(post), 'https://loomlance.com/blog/github-integration')
+  assert.equal(postHref(post), 'https://www.loomlance.com/blog/github-integration')
   assert.equal(postHref(pressPost), 'https://krispitech.com/x')
 })
 
@@ -31,7 +31,7 @@ test('post page has SEO tags', () => {
   assert.match(html, /<title>GitHub Integration Is Here — LoomLance<\/title>/)
   assert.match(html, /<meta name="description" content="Link repos to projects\."/)
   assert.match(html, /property="og:title"/)
-  assert.match(html, /rel="canonical" href="https:\/\/loomlance\.com\/blog\/github-integration"/)
+  assert.match(html, /rel="canonical" href="https:\/\/www\.loomlance\.com\/blog\/github-integration"/)
 })
 
 test('rss is valid-ish and escapes', () => {
@@ -67,7 +67,7 @@ test('post page escapes hostile canonical/og:image/title in attribute context', 
   const html = renderPostPage(hostileInternalPost)
   assert.doesNotMatch(html, /" onmouseover=/)
   assert.doesNotMatch(html, /" onerror=/)
-  assert.match(html, /rel="canonical" href="https:\/\/loomlance\.com\/blog\/x"/)
+  assert.match(html, /rel="canonical" href="https:\/\/www\.loomlance\.com\/blog\/x"/)
   assert.match(html, /property="og:image" content="https:\/\/x\.com\/a\.png&quot; onerror=&quot;alert\(2\)"/)
   assert.match(html, /A &quot;quoted&quot; title/)
 })
@@ -76,4 +76,11 @@ test('post page with hostile external canonical escapes it', () => {
   const html = renderPostPage(hostilePost)
   assert.doesNotMatch(html, /" onmouseover=/)
   assert.match(html, /rel="canonical" href="https:\/\/evil\.com\/x&quot; onmouseover=&quot;alert\(1\)"/)
+})
+
+test('sitemap uses the served host (www) and leaves out the noindex sign-in redirect', () => {
+  const xml = renderSitemap([])
+  assert.ok(xml.includes('<loc>https://www.loomlance.com/pricing</loc>'))
+  assert.ok(!xml.includes('https://loomlance.com/'), 'no apex URLs: the apex 302s to www')
+  assert.ok(!xml.includes('/signin<'), '/signin is a noindex redirect stub')
 })

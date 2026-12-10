@@ -2,28 +2,28 @@
 <rss version="2.0">
   <channel>
     <title>LoomLance Blog</title>
-    <link>https://loomlance.com/blog</link>
+    <link>https://www.loomlance.com/blog</link>
     <description>Feature releases, product updates, and press from the LoomLance team.</description>
     <item>
       <title>The contract everyone agrees to and nobody signs</title>
-      <link>https://loomlance.com/blog/contract-e-signatures</link>
+      <link>https://www.loomlance.com/blog/contract-e-signatures</link>
       <pubDate>Thu, 09 Jul 2026 17:57:38 GMT</pubDate>
       <description>Send any contract for signature straight from LoomLance. Both of you get a signed certificate with the date, IP, and a verification fingerprint.</description>
-      <guid isPermaLink="true">https://loomlance.com/blog/contract-e-signatures</guid>
+      <guid isPermaLink="true">https://www.loomlance.com/blog/contract-e-signatures</guid>
     </item>
     <item>
       <title>“Can you just add one more thing?”</title>
-      <link>https://loomlance.com/blog/scope-creep-change-requests</link>
+      <link>https://www.loomlance.com/blog/scope-creep-change-requests</link>
       <pubDate>Wed, 08 Jul 2026 17:18:18 GMT</pubDate>
       <description>Every freelancer knows the &quot;can you just add one more thing&quot; message. Change requests let you name the extra work, have your client approve it on a link, and turn it into an invoice.</description>
-      <guid isPermaLink="true">https://loomlance.com/blog/scope-creep-change-requests</guid>
+      <guid isPermaLink="true">https://www.loomlance.com/blog/scope-creep-change-requests</guid>
     </item>
     <item>
       <title>GitHub integration is here</title>
-      <link>https://loomlance.com/blog/github-integration-is-here</link>
+      <link>https://www.loomlance.com/blog/github-integration-is-here</link>
       <pubDate>Wed, 08 Jul 2026 15:11:23 GMT</pubDate>
       <description>Connect your GitHub repos to LoomLance projects, pull issues into your kanban, and let smart-commits link the work you ship to the work you bill.</description>
-      <guid isPermaLink="true">https://loomlance.com/blog/github-integration-is-here</guid>
+      <guid isPermaLink="true">https://www.loomlance.com/blog/github-integration-is-here</guid>
     </item>
     <item>
       <title>The Developer-First Freelance Platform: Why LoomLance Is Built Differently</title>

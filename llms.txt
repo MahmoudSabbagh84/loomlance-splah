@@ -3,10 +3,10 @@
 > The developer-first freelance business platform. LoomLance brings the whole business side of freelancing — clients, projects, contracts, invoicing, time tracking, expenses, reports — into one place, with native GitHub integration so developers stay in their workflow. Solo plan is free forever; paid plans (Freelancer $19/mo, Studio $49/mo) add time tracking, branding, recurring invoices, and more, each with a 14-day free trial.
 
 ## Key pages
-- [Home](https://loomlance.com/): Product overview — what LoomLance does and who it's for (freelance developers and small dev studios).
-- [Pricing](https://loomlance.com/pricing): Plans and prices (Solo free, Freelancer, Studio, Agency coming soon) with a feature comparison and FAQ.
-- [Blog](https://loomlance.com/blog): Feature releases, product updates, and press from the LoomLance team.
-- [Contact](https://loomlance.com/contact): Get in touch with the team.
+- [Home](https://www.loomlance.com/): Product overview — what LoomLance does and who it's for (freelance developers and small dev studios).
+- [Pricing](https://www.loomlance.com/pricing): Plans and prices (Solo free, Freelancer, Studio, Agency coming soon) with a feature comparison and FAQ.
+- [Blog](https://www.loomlance.com/blog): Feature releases, product updates, and press from the LoomLance team.
+- [Contact](https://www.loomlance.com/contact): Get in touch with the team.
 
 ## What makes LoomLance different
 - GitHub integration: connect repos to projects, pull issues into a kanban, smart-commits reference task keys so shipped work links to billed work.

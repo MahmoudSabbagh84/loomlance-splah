@@ -1,42 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://loomlance.com/</loc>
+    <loc>https://www.loomlance.com/</loc>
   </url>
   <url>
-    <loc>https://loomlance.com/pricing</loc>
+    <loc>https://www.loomlance.com/pricing</loc>
   </url>
   <url>
-    <loc>https://loomlance.com/github-for-freelancers</loc>
+    <loc>https://www.loomlance.com/github-for-freelancers</loc>
   </url>
   <url>
-    <loc>https://loomlance.com/contact</loc>
+    <loc>https://www.loomlance.com/contact</loc>
   </url>
   <url>
-    <loc>https://loomlance.com/signin</loc>
+    <loc>https://www.loomlance.com/signup</loc>
   </url>
   <url>
-    <loc>https://loomlance.com/signup</loc>
+    <loc>https://www.loomlance.com/terms</loc>
   </url>
   <url>
-    <loc>https://loomlance.com/terms</loc>
+    <loc>https://www.loomlance.com/privacy</loc>
   </url>
   <url>
-    <loc>https://loomlance.com/privacy</loc>
+    <loc>https://www.loomlance.com/blog</loc>
   </url>
   <url>
-    <loc>https://loomlance.com/blog</loc>
-  </url>
-  <url>
-    <loc>https://loomlance.com/blog/contract-e-signatures</loc>
+    <loc>https://www.loomlance.com/blog/contract-e-signatures</loc>
     <lastmod>2026-07-09</lastmod>
   </url>
   <url>
-    <loc>https://loomlance.com/blog/scope-creep-change-requests</loc>
+    <loc>https://www.loomlance.com/blog/scope-creep-change-requests</loc>
     <lastmod>2026-07-08</lastmod>
   </url>
   <url>
-    <loc>https://loomlance.com/blog/github-integration-is-here</loc>
+    <loc>https://www.loomlance.com/blog/github-integration-is-here</loc>
     <lastmod>2026-07-08</lastmod>
   </url>
 </urlset>

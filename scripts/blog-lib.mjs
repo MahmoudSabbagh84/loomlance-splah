@@ -5,7 +5,8 @@
 import { marked } from 'marked'
 import sanitizeHtml from 'sanitize-html'
 
-export const SITE_URL = 'https://loomlance.com'
+// The served host: the apex 302s to www (Amplify rule), so canonicals/sitemap use www.
+export const SITE_URL = 'https://www.loomlance.com'
 
 export const CATEGORY_LABEL = {
   release: 'Feature release',
@@ -404,7 +405,7 @@ ${items}
 `
 }
 
-const STATIC_PAGES = ['/', '/pricing', '/github-for-freelancers', '/contact', '/signin', '/signup', '/terms', '/privacy', '/blog']
+const STATIC_PAGES = ['/', '/pricing', '/github-for-freelancers', '/contact', '/signup', '/terms', '/privacy', '/blog'] // not /signin: a noindex redirect stub
 
 // renderSitemap(posts) — urlset with the site's static pages plus one <url>
 // per internal (non-external_url) post.
